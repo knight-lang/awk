@@ -1,5 +1,9 @@
 # Knight in AWK.
 #
+# Unfortunately, since AWK would interpret the Knight command-line arguments `-e` and `-c` directly,
+# we can't actually run this file---instead, the wrapper script `knight` is provided to just run
+# this directly.
+#
 # As AWK is not really intended for scripting, there's numerous changes I've
 # made to make things simpler/easier to read:
 #

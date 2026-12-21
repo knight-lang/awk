@@ -1,16 +1,17 @@
 #!/bin/sh
 
-if [ -z "$KNIGHT_PATH" ]; then
+if [ -z "$KNIGHT_AWK_PATH" ]; then
 	dir=$(dirname "$0" && printf x) || {
 		printf '%s: cannot find path to knight executable' "${0##*/}" >&2
 		exit 1
 	}
-	KNIGHT_PATH=${dir%?x}/knight.awk
+	KNIGHT_AWK_PATH=${dir%?x}/knight.awk
 fi
 
-if [ ! -e "$KNIGHT_PATH" ]; then
-	printf '%s: cannot run knight; $KNIGHT_PATH (%s) does not exist' "${0##*/}" "$KNIGHT_PATH" >&2
+if [ ! -e "$KNIGHT_AWK_PATH" ]; then
+	printf '%s: cannot run knight; $KNIGHT_AWK_PATH (%s) does not exist' "${0##*/}" "$KNIGHT_AWK_PATH" >&2
 	exit 1
 fi
 
-exec awk -f "$KNIGHT_PATH" -- "$@"
+export LC_ALL=C # required for comparison operators
+exec awk -f "$KNIGHT_AWK_PATH" -- "$@"
